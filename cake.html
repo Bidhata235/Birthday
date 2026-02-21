@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiered Birthday Cake Animation</title>
+
+<style>
+body {
+  margin: 0;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite;
+}
+.heart::before, .heart::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  border-radius: 50%;
+}
+.heart::before { top: -5px; left: 0; }
+.heart::after { left: 5px; top: 0; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+}
+
+/* Cake container */
+.cake-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(1);
+}
+
+/* Cake layers */
+.cake-layer {
+  background: pink;
+  border: 4px solid white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5px;
+  position: relative;
+}
+
+/* Layer sizes (desktop default) */
+.layer1 { width: 200px; height: 80px; }
+.layer2 { width: 150px; height: 60px; }
+.layer3 { width: 100px; height: 40px; }
+
+/* Strawberries */
+.strawberry {
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  margin-top: -10px;
+}
+
+/* Candles */
+.candles {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  top: -30px;
+}
+
+.candle {
+  width: 10px;
+  height: 30px;
+  background: rgb(255, 213, 0);
+  border-radius: 2px;
+  position: relative;
+}
+
+.flame {
+  width: 6px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  left: 2px;
+  animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.8); opacity: 0.7; }
+}
+
+/* Message */
+.message {
+  margin-top: 20px;
+  font-size: 40px;
+  color: #333;
+  max-width: 90%;
+}
+
+/* Return button */
+.return-btn {
+    padding: 10px 25px;
+    font-size: 16px;
+    color: #0f0d0d;
+    background-color: transparent;
+    border: 2px solid #e47496;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.return-btn:hover {
+    box-shadow: 0 0 15px rgb(181, 13, 128);
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 600px) {
+
+  .layer1 { width: 160px; height: 65px; }
+  .layer2 { width: 120px; height: 50px; }
+  .layer3 { width: 80px; height: 35px; }
+
+  .message {
+    font-size: 24px;
+  }
+
+  .return-btn {
+    width: 80%;
+    max-width: 250px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="cake-container">
+  <div class="cake-layer layer3">
+    <div class="strawberry"></div> 
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+  </div>
+
+  <div class="cake-layer layer2"></div>
+  <div class="cake-layer layer1"></div>
+</div>
+
+<div class="message">
+Make a wish.... and blow out the candle!
+</div>
+
+<button class="return-btn" onclick="goBack()">Return</button>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const heartsContainer = document.getElementById('hearts-container');
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+const flames = document.querySelectorAll('.flame');
+const message = document.querySelector('.message');
+let blown = false;
+
+async function initMic() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const analyser = audioCtx.createAnalyser();
+    const source = audioCtx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    analyser.fftSize = 512;
+    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+    function detectBlow() {
+      analyser.getByteFrequencyData(dataArray);
+      let sum = 0;
+      for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+      const avg = sum / dataArray.length;
+
+      if (avg > 50 && !blown) {
+        blowCandle();
+        blown = true;
+      }
+      requestAnimationFrame(detectBlow);
+    }
+    detectBlow();
+  } catch(err) {
+    console.log('Microphone not allowed', err);
+  }
+}
+
+function blowCandle() {
+  flames.forEach(f => f.style.display = 'none');
+  message.textContent = 'Happy Birthday! 🎉';
+  confetti({
+    particleCount: 150,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+}
+
+initMic();
+
+function goBack() {
+    window.location.href = 'yes.html';
+}
+</script>
+
+</body>
+</html>

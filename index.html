@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Gift</title>
+
+    <!-- Important for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+
+            /* Center everything perfectly */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .sticker {
+            width: 180px;
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 20px 0 10px 0;
+        }
+
+        .love {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .love span {
+            color: rgb(219, 102, 182);
+        }
+
+        p {
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .button-box {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            border: 2px solid rgb(207, 83, 155);
+            background-color: #f2f2f2;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 140px;
+        }
+
+        .btn:hover {
+            box-shadow: 0px 0px 10px rgb(158, 39, 39);
+        }
+
+        /* Smaller screens adjustments */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .love {
+                font-size: 24px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .button-box {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="https://media.tenor.com/ftqs42Yna-oAAAAm/mochi-mochi-hello-white-mochi-mochi.webp" class="sticker">
+
+    <h1>Hello</h1>
+
+    <div class="love">
+        <span> My Love!</span>
+    </div>
+
+    <p>Do you wanna see your gift?</p>
+
+    <div class="button-box">
+        <a href="yes.html">
+            <button class="btn">Yes, please</button>
+        </a>
+
+        <a href="no.html">
+            <button class="btn">No, thanks</button>
+        </a>
+<br>
+        <p>(>I know you want to say yes... but don't skip the little "no"<)</p>
+    </div>
+
+</body>
+</html>

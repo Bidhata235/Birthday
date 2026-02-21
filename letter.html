@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Pink Letter</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    color: #ff4d88;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Letter Card */
+.letter-container {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 650px;
+    height: 75vh;                 /* responsive height */
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.5);
+    color: #b30059;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+/* Scrollbar */
+.letter-container::-webkit-scrollbar {
+    width: 8px;
+}
+.letter-container::-webkit-scrollbar-thumb {
+    background: #ff4d88;
+    border-radius: 10px;
+}
+
+/* Title */
+.top-left {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff0066;
+    margin-bottom: 20px;
+}
+
+/* Letter Text */
+.letter-text {
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+/* Signature */
+.signature {
+    margin-top: 40px;
+    text-align: right;
+    font-style: italic;
+    color: #cc0052;
+    font-size: 16px;
+}
+
+/* 📱 Mobile Optimization */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .letter-container {
+        height: 85vh;
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .top-left {
+        font-size: 16px;
+    }
+
+    .letter-text {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .signature {
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="letter-container">
+
+    <div class="top-left">
+        💖 To my beloved boyfIe! 💖
+    </div>
+
+    <div class="letter-text">
+       Happiest birthday, my love.
+
+You’re another year older, another year wiser, and somehow even more handsome. I wish I could celebrate this special day with you. But even though I’m not there physically, please know that I’m with you spiritually, thinking about you and sending all my warm wishes.
+
+I hope you have the best day ever. I love you and I miss you so much. 
+<br>
+My wish for you is to always have a heart full of peace and a mind free from worries. I hope every day gives you something to smile about, even the smallest things. I wish you strength when life gets tough and comfort when you feel tired. More than anything, I just want you to be genuinely happy.
+<br>
+You’ve made such a difference in my life without even trying. When I first met you, I thought you were so sweet, kind, and polite, such a gentleman. That was my first impression of you. But as I got to know you better, I realized you’re actually such a chaotic person… not in a bad way, just not exactly how I first imagined.
+And you know what I liked most about you? Your eyes. The way they looked at me when you smile. Although nowadays your smile sometimes turns into that silly “stupid guy” smile. And yes, sometimes you make my blood boil like no one else can. But I guess that’s part of loving you.
+<br>
+I really had so much fun creating this for you. I was smiling the whole time while making it, just thinking about you. It genuinely made me happy.
+<br>
+But also… I’m a little upset you didn’t tell me it was your birthday today. Like, excuse me??? How was I supposed to know? I don’t even talk to your friends or your family, like your “side people” 😒 So how was I supposed to magically find out?
+
+Stupid guy.
+
+Sometimes I kind of hate you, you know? But only a little. I’ll let it go since it’s your birthday… but don’t think I’ve forgotten, okay?
+
+    </div>
+
+    <div class="signature">
+        Sincerely yours,<br>
+        The love of your life 💌
+    </div>
+
+</div>
+
+</body>
+</html>

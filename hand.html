@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Page</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  /* Image box */
+  .img-box {
+    width: 370px;
+    height: 370px;
+    max-width: 90%;
+    background-color: white;
+    border-radius: 15px;
+    border: 2px solid #000000;
+    box-shadow: 0 4px 8px rgba(58, 55, 55, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  p{
+    color: rgb(10, 43, 71);
+    max-width: 90%;
+    margin-bottom: 25px;
+  }
+
+  /* Return button */
+  .return-btn {
+    padding: 10px 25px;
+    font-size: 16px;
+    color: white;
+    background-color: rgb(68, 68, 230);
+    border: 2px solid #404eea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .return-btn:hover {
+     box-shadow: 0 0 15px rgb(92, 58, 193);
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .img-box {
+      width: 90%;
+      height: 300px;
+    }
+
+    .return-btn {
+      width: 80%;
+      max-width: 250px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+  <div class="img-box">
+    <img src="https://media.tenor.com/X15R-NYGCDYAAAAm/love-cupid.webp" alt="Image">
+  </div>
+
+<p>
+You're already the birthday boy, did you have to be this good-looking too?  
+Not fair.. 😭💙
+</p>
+
+<button class="return-btn" onclick="goBack()">Return</button>
+
+<script>
+function goBack() {
+  window.location.href = 'yes.html';
+}
+</script>
+
+</body>
+</html>

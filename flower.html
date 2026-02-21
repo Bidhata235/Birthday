@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Page</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #ffcce0; /* baby pink background */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  /* Image box */
+  .img-box {
+    width: 370px;
+    height: 370px;
+    max-width: 90%;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Text */
+  p {
+    color: rgb(10, 43, 71);
+    margin: 8px 0;
+    max-width: 90%;
+  }
+
+  a {
+    color: #0f0d0d;
+    font-weight: bold;
+  }
+
+  /* Return button */
+  .return-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    font-size: 16px;
+    color: #0f0d0d;
+    background-color: transparent;
+    border: 2px solid #e47496;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .return-btn:hover {
+     box-shadow: 0 0 15px rgb(181, 13, 128);
+  }
+
+  /* 📱 Mobile adjustments */
+  @media (max-width: 600px) {
+    .img-box {
+      width: 90%;
+      height: 300px;
+    }
+
+    .return-btn {
+      width: 80%;
+      max-width: 250px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="img-box">
+    <img src="https://media.tenor.com/aPFYmCN1OqsAAAAm/wrapped-gifts-birthday-presents.webp" alt="Image">
+  </div>
+
+  <p>cause my bbg deserves all the flowers in the world 💕</p>
+  <p>And before return yk what?? if u don't know <a href="hand.html">(>click here<)</a></p>
+
+  <button class="return-btn" onclick="goBack()">Return</button>
+
+<script>
+function goBack() {
+  window.location.href = 'yes.html';
+}
+</script>
+
+</body>
+</html>
